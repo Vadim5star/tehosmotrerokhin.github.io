@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="theme-color" content="#1e3a5f">
+    <meta name="description" content="Официальный пункт технического осмотра ИП Ерохин О.Е. в Брянске. Категории L, M1, N1. Пр-кт Ст. Димитрова, 51. Тел: +7 (905) 100-01-31">
+    <meta name="keywords" content="техосмотр, Брянск, ИП Ерохин, диагностическая карта, L, M1, N1">
+    <meta name="author" content="ИП Ерохин Олег Евгеньевич">
+    <meta name="robots" content="index, follow">
+    
+    <title>ИП Ерохин О.Е. — Техосмотр в Брянске</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%231e3a5f'/%3E%3Ccircle cx='50' cy='50' r='30' fill='%23d52b1e'/%3E%3Ctext x='50' y='68' font-family='Arial' font-weight='bold' font-size='45' fill='white' text-anchor='middle'%3EТО%3C/text%3E%3C/svg%3E">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script src="https://api-maps.yandex.ru/2.1/?apikey=d9a4a703-5a57-4eda-8b7b-0db458a619e2&lang=ru_RU" type="text/javascript"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0039A6;
+            --primary-dark: #1e3a5f;
+            --accent-red: #d52b1e;
+            --bg-light: #f2f5f8;
+            --border-color: #d0d9e4;
+            --text-dark: #1e2b3c;
+            --text-muted: #4a5c6c;
+            --white: #ffffff;
+            --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0, 20, 40, 0.05);
+        }
+
+        body {
+            font-family: 'PT Sans', 'Arial', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 clamp(16px, 5vw, 32px);
+            width: 100%;
+            flex: 1;
+        }
+
+        /* Шапка */
+        .header {
+            display: flex;
+            align-items: center;
+            gap: clamp(12px, 3vw, 24px);
+            padding: clamp(20px, 4vw, 32px) 0;
+            border-bottom: 2px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+
+        /* Логотип */
+        .gear-logo {
+			flex-shrink: 0;
+			width: clamp(60px, 10vw, 80px);
+			height: clamp(60px, 10vw, 80px);
+			background: var(--primary-dark);
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			box-shadow: 0 4px 12px rgba(0, 20, 40, 0.15);
+			border: 3px solid var(--accent-red);
+			font-size: clamp(36px, 6vw, 48px);
+			line-height: 1;
+			color: #ffffff;
+			text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+		}
+
+        .title-block h1 {
+            font-size: clamp(1.5rem, 5vw, 2.4rem);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: #0b1c2b;
+            margin-bottom: 6px;
+            line-height: 1.2;
+        }
+
+        .title-block .subhead {
+            font-size: clamp(1rem, 3vw, 1.3rem);
+            font-weight: 400;
+            color: #2c3e50;
+            border-left: 4px solid var(--primary-blue);
+            padding-left: 16px;
+        }
+
+        /* Карточка */
+        .card {
+            background: var(--white);
+            border-radius: clamp(8px, 2vw, 12px);
+            box-shadow: var(--shadow-sm);
+            padding: clamp(20px, 5vw, 40px);
+            margin: clamp(20px, 4vw, 30px) 0 40px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .category-badge {
+            background: #e9edf4;
+            padding: clamp(16px, 3vw, 24px);
+            border-radius: 10px;
+            margin-bottom: 28px;
+            border-left: 6px solid var(--primary-blue);
+        }
+
+        .category-title {
+            font-weight: 700;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .category-values {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            font-weight: 700;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .category-values span {
+            background: var(--white);
+            padding: 4px clamp(12px, 3vw, 18px);
+            border-radius: 40px;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+            border: 1px solid #b3c2d1;
+        }
+
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin: 20px 0;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .icon {
+            font-size: clamp(24px, 5vw, 28px);
+            min-width: 32px;
+            text-align: center;
+            color: var(--primary-blue);
+        }
+
+        .contact-text strong {
+            font-weight: 700;
+            display: block;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 6px;
+        }
+
+        .contact-text a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: clamp(1.2rem, 4vw, 1.6rem);
+            border-bottom: 1px dashed #9aabbc;
+            word-break: break-word;
+        }
+
+        .contact-text a:hover {
+            color: var(--accent-red);
+            border-bottom-color: var(--accent-red);
+        }
+
+        .address-line {
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .schedule {
+            background: #f8fafc;
+            padding: 8px 16px;
+            border-radius: 30px;
+            display: inline-block;
+            margin-top: 6px;
+            border: 1px solid #cfdde9;
+        }
+
+        .requisites {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 2px dashed #bdc9d6;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px 40px;
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+        }
+
+        .requisites span {
+            font-weight: 700;
+            color: #2c3e50;
+            margin-right: 8px;
+        }
+
+        .docs-section {
+            margin-top: 30px;
+            padding: 20px 0 10px;
+            border-top: 1px solid #cfdde9;
+        }
+
+        .docs-title {
+            font-weight: 700;
+            font-size: clamp(1.2rem, 3vw, 1.4rem);
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+        }
+
+        .docs-list {
+            list-style: none;
+            display: grid;
+            gap: 12px;
+        }
+
+        .docs-list li {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+        }
+
+        .docs-list li::before {
+            content: "📄";
+            font-size: 1.2rem;
+            color: var(--primary-blue);
+            flex-shrink: 0;
+        }
+
+        .docs-list a {
+            color: var(--primary-dark);
+            text-decoration: none;
+            border-bottom: 1px solid #a0b8ce;
+            font-weight: 500;
+            word-break: break-word;
+        }
+
+        .docs-list a:hover {
+            color: var(--accent-red);
+            border-bottom-color: var(--accent-red);
+        }
+
+        .client-info-box {
+            background: #eef3f9;
+            padding: clamp(16px, 4vw, 24px);
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+
+        .client-info-box h3 {
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .client-info-box ul {
+            list-style: none;
+        }
+
+        .client-info-box li {
+            margin-bottom: 12px;
+            padding-left: 28px;
+            position: relative;
+        }
+
+        .client-info-box li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #006633;
+            font-weight: bold;
+        }
+
+        /* Аттестат PDF */
+        .accreditation {
+            margin-top: 20px;
+            text-align: center;
+            background: var(--white);
+            padding: 20px 16px;
+            border-radius: 8px;
+            border: 1px solid #d9e2ec;
+        }
+
+        .pdf-document-link {
+            text-decoration: none;
+            display: inline-block;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .pdf-card {
+            border: 2px solid var(--primary-blue);
+            border-radius: 12px;
+            padding: 30px 40px;
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,57,166,0.1);
+        }
+
+        .pdf-document-link:hover .pdf-card {
+            border-color: var(--accent-red);
+            box-shadow: 0 8px 20px rgba(213, 43, 30, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .pdf-icon {
+            font-size: 64px;
+            line-height: 1;
+        }
+
+        .pdf-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .pdf-info {
+            text-align: left;
+        }
+
+        .pdf-title {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .pdf-link-text {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent-red);
+        }
+
+        .map-container {
+            margin: 30px 0 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        #yandex-map {
+            width: 100%;
+            height: 400px;
+            background: #e9edf4;
+        }
+
+        @media (max-width: 640px) {
+            #yandex-map {
+                height: 300px;
+            }
+            .pdf-card {
+                padding: 20px;
+            }
+            .pdf-content {
+                gap: 15px;
+            }
+            .pdf-icon {
+                font-size: 48px;
+            }
+            .pdf-title {
+                font-size: 1.1rem;
+            }
+        }
+
+        .bg-note {
+            background: #f0f4fa;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        .footer {
+            margin-top: 20px;
+            padding: 24px 0 12px;
+            border-top: 2px solid #ccd7e4;
+            color: #3e566b;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 0.95rem;
+        }
+
+        .flag-stripe-bottom {
+            height: 6px;
+            background: linear-gradient(90deg, 
+                #FFFFFF 0% 33.33%, 
+                #0039A6 33.33% 66.66%, 
+                #D52B1E 66.66% 100%);
+            box-shadow: 0 -1px 3px rgba(0,0,0,0.05);
+            margin-top: 10px;
+        }
+
+        .bottom-info {
+            background: #eef2f7;
+            padding: 12px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            border-top: 1px solid #bcc9d6;
+            color: #2f4a62;
+        }
+
+        .text-muted {
+            color: #3d5a73;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+		<header class="header">
+			<div class="gear-logo" role="img" aria-label="Логотип технического осмотра">
+				⚙️
+			</div>
+			<div class="title-block">
+				<h1>ИП ЕРОХИН<br>ОЛЕГ ЕВГЕНЬЕВИЧ</h1>
+				<div class="subhead">Пункт технического осмотра · Брянск</div>
+			</div>
+		</header>
+
+        <main class="card">
+            <div class="category-badge">
+                <div class="category-title">Аккредитованный техосмотр транспортных средств</div>
+                <div class="category-values">
+                    <span>L</span> <span>M1</span> <span>N1</span>
+                </div>
+                <div style="margin-top: 12px; color: #2b4a6b; font-weight: 500;">
+                    Мототранспорт · Легковые автомобили · Грузовые до 3,5 тонн
+                </div>
+            </div>
+
+            <div class="contacts-grid">
+                <div class="contact-item">
+                    <div class="icon">📍</div>
+                    <div class="contact-text">
+                        <strong>Адрес пункта ТО</strong>
+                        <div class="address-line">г. Брянск, пр-кт Ст. Димитрова, 51</div>
+                        <div class="text-muted">(ориентир — Советский район)</div>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="icon">📞</div>
+                    <div class="contact-text">
+                        <strong>Телефон для записи</strong>
+                        <a href="tel:+79051000131">+7 (905) 100-01-31</a>
+                        <div class="text-muted">Звоните в рабочее время</div>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="icon">🕒</div>
+                    <div class="contact-text">
+                        <strong>Режим работы</strong>
+                        <div class="schedule">
+                            <div>Пн – Пт &nbsp; 09:00 – 17:00</div>
+                            <div style="color: var(--accent-red); font-weight: 700;">Сб – Вс &nbsp; Выходной</div>
+                            <div style="margin-top: 8px; padding-top: 8px; border-top: 1px dashed #cfdde9; font-size: 0.85rem; color: #2e7d32; font-weight: 500;">
+                                ✓ Без перерыва
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="requisites">
+                <div><span>ОГРНИП</span> 322325600008329</div>
+                <div><span>ИНН</span> 323211328446</div>
+                <div><span>ИП</span> Ерохин Олег Евгеньевич</div>
+            </div>
+            
+            <div class="docs-section">
+                <div class="docs-title">📑 Нормативно-правовая база</div>
+                <ul class="docs-list">
+                    <li><a href="https://site.mbcentr.ru/assets/files/FZ-170.pdf" target="_blank" rel="noopener">Федеральный закон N 170-ФЗ "О техническом осмотре транспортных средств…"</a></li>
+                    <li><a href="https://site.mbcentr.ru/assets/files/PP-1434.pdf" target="_blank" rel="noopener">Постановление Правительства РФ "Об утверждении Правил проведения технического осмотра…"</a></li>
+                    <li><a href="https://site.mbcentr.ru/assets/files/Prikaz_MER_573.pdf" target="_blank" rel="noopener">Форма типового договора о проведении ТО (Приказ МЭР №573)</a></li>
+                    <li><a href="https://mbcentr.ru/data/documents/tarif_50.pdf" target="_blank" rel="noopener">Постановление Правительства МО об утверждении тарифов на техосмотр</a></li>
+                </ul>
+            </div>
+
+            <div class="client-info-box">
+                <h3>📋 Перечень документов для прохождения ТО</h3>
+                <ul>
+                    <li><strong>Документ, удостоверяющий личность</strong> (паспорт гражданина РФ или иной)</li>
+                    <li><strong>Свидетельство о регистрации ТС</strong> или <strong>паспорт транспортного средства</strong> (ПТС)</li>
+                </ul>
+            </div>
+
+            <div class="accreditation">
+                <a href="assets/accreditation.pdf" target="_blank" class="pdf-document-link" title="Открыть аттестат аккредитации в формате PDF">
+                    <div class="pdf-card">
+                        <div class="pdf-content">
+                            <div class="pdf-icon" aria-hidden="true">📋</div>
+                            <div class="pdf-info">
+                                <div class="pdf-title">Аттестат аккредитации</div>
+                                <div class="pdf-link-text">
+                                    <span style="font-size: 20px;" aria-hidden="true">📎</span>
+                                    <span style="font-weight: 500; border-bottom: 1px dashed var(--accent-red);">Открыть PDF-документ</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="map-container">
+                <div id="yandex-map" role="application" aria-label="Интерактивная карта Яндекс с расположением пункта технического осмотра"></div>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px; text-align: center;">📍 Нажмите на метку — увидите адрес и телефон</p>
+
+            <div class="bg-note">
+                ⚡ Официальный пункт технического осмотра. Внесение в реестр операторов ТО. 
+                Работаем в соответствии с требованиями законодательства РФ.
+            </div>
+        </main>
+
+        <footer class="footer" role="contentinfo">
+            <div>© 2026 ИП Ерохин О.Е.</div>
+            <div>🇷🇺 Российская Федерация</div>
+        </footer>
+    </div>
+
+    <div class="flag-stripe-bottom" role="presentation"></div>
+    <div class="bottom-info">
+        <div class="wrapper">Официальный сайт пункта технического осмотра · г. Брянск, пр-кт Ст. Димитрова, 51</div>
+    </div>
+
+    <script>
+        ymaps.ready(init);
+        
+        function init() {
+            var toCenter = [53.233838, 34.326034];
+            
+            var myMap = new ymaps.Map('yandex-map', {
+                center: toCenter,
+                zoom: 17,
+                controls: ['zoomControl', 'fullscreenControl']
+            });
+            
+            var myPlacemark = new ymaps.Placemark(toCenter, {
+                hintContent: 'ИП Ерохин О.Е. | Техосмотр',
+                balloonContent: '<strong>ИП Ерохин О.Е.</strong><br>Пункт технического осмотра<br>пр-кт Ст. Димитрова, 51<br>📞 +7 (905) 100-01-31'
+            }, {
+                preset: 'islands#blueAutoCircleIcon',
+                iconColor: '#d52b1e'
+            });
+            
+            myMap.geoObjects.add(myPlacemark);
+            
+            window.addEventListener('resize', function() {
+                myMap.container.fitToViewport();
+            });
+        }
+    </script>
+</body>
+</html>
